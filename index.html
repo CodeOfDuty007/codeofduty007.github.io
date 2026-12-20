@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Nikhil Khurana — iOS &amp; macOS Developer</title>
-  <meta name="description" content="Ride or run a 50 km mountain route through Nikhil Khurana’s Swift apps and photo research. Explore the projects, try a demo or download his résumé.">
+  <meta name="description" content="Meet Nikhil Khurana, an iOS and macOS developer into cycling and ultrarunning. Ride a virtual 50 km trail through his Swift apps, research and side projects.">
   <meta name="author" content="Nikhil Khurana">
   <meta name="theme-color" content="#0d3046">
   <link rel="canonical" href="https://codeofduty007.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://codeofduty007.github.io/">
   <meta property="og:title" content="Nikhil Khurana — iOS &amp; macOS Developer">
-  <meta property="og:description" content="Cycle or run through three Swift apps and a study of 24,996 photographs.">
+  <meta property="og:description" content="Explore my Swift apps, research, hackathon work and life beyond the keyboard on a virtual 50 km trail.">
   <meta property="og:image" content="https://codeofduty007.github.io/assets/social.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -23,16 +23,16 @@
   <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/range-0.webp" as="image" fetchpriority="high">
   <link rel="preload" href="assets/trail.webp" as="image">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=journal">
   <script>
     document.documentElement.classList.add('booting');
     window.addEventListener('DOMContentLoaded',function(){document.documentElement.classList.remove('booting')});
   </script>
   <script src="js/athlete.js" defer></script>
-  <script src="js/scenery.js" defer></script>
-  <script src="js/sound.js" defer></script>
+  <script src="js/scenery.js?v=journal" defer></script>
+  <script src="js/sound.js?v=journal" defer></script>
   <script src="js/demos.js" defer></script>
-  <script src="js/route.js" defer></script>
+  <script src="js/route.js?v=journal" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -42,7 +42,7 @@
     "url": "https://codeofduty007.github.io/",
     "jobTitle": "iOS and macOS Developer",
     "sameAs": ["https://github.com/CodeOfDuty007", "https://www.linkedin.com/in/nikhil-khurana-96496531b/"],
-    "knowsAbout": ["Swift", "iOS", "macOS", "Python", "Cycling", "Ultrarunning"]
+    "knowsAbout": ["Swift", "iOS", "macOS", "Python", "Speech recognition", "Machine learning", "Cycling", "Running", "Ultramarathons"]
   }
   </script>
 </head>
@@ -64,11 +64,12 @@
           </svg>
         </a>
         <div class="top-actions">
+          <button class="journal-link" type="button" aria-label="My story" title="My story" data-open="journal" data-page="interests" aria-haspopup="dialog"><svg class="icon book-open" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg> <span>My story</span></button>
           <button class="map-link" aria-label="Route map" type="button" data-open="map" aria-haspopup="dialog"><svg class="icon map" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg> <span>Route map</span></button>
           <span class="separator"></span>
           <button class="sound icon-button" type="button" aria-label="Enable trail sounds" title="Enable trail sounds" aria-pressed="false"><svg class="icon volume-x" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z"/><path d="m16.5 14.5 5-5"/><path d="m16.5 9.5 5 5"/></svg><svg class="icon volume-2" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg></button>
           <button class="motion icon-button" type="button" aria-label="Pause animation" title="Pause animation" aria-pressed="false"><svg class="icon pause" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg><svg class="icon play" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></button>
-          <a href="Nikhil-Khurana-Resume.pdf" class="download" download aria-label="Download résumé PDF">Résumé <svg class="icon download" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg></a>
+          <a class="download" href="Nikhil-Khurana-Resume.pdf?v=journal" download aria-label="Download résumé PDF">Résumé <svg class="icon download" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg></a>
         </div>
       </header>
       <h1 class="sr-only identity">Nikhil Khurana, iOS &amp; macOS Developer</h1>
@@ -81,7 +82,16 @@
             <span class="hint"><svg class="icon mouse" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg> <span class="wheel-hint">or scroll to explore</span><span class="touch-hint">or swipe</span></span>
           </div>
         </section>
-        <section class="stage app" data-stop="1" hidden aria-labelledby="zest-title">
+        <section class="stage personal" data-stop="1" hidden aria-labelledby="interests-title">
+          <p class="kicker"><b>04 KM</b> My interests</p>
+          <h2 id="interests-title" tabindex="-1">About me</h2>
+          <p class="summary">I’m Nikhil. I build Swift apps around small gestures, like holding a key to talk. Away from my Mac, I ride and run.</p>
+          <div class="actions">
+            <button class="primary" type="button" data-open="journal" data-page="interests" aria-haspopup="dialog">My story <svg class="icon book-open" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg></button>
+            <a class="source" href="https://www.linkedin.com/in/nikhil-khurana-96496531b/"><svg class="icon linkedin" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg> LinkedIn</a>
+          </div>
+        </section>
+        <section class="stage app" data-stop="2" hidden aria-labelledby="zest-title">
           <p class="kicker"><b>08 KM</b> macOS · SwiftUI</p>
           <h2 id="zest-title" tabindex="-1">Zest</h2>
           <p class="summary">I built a macOS file converter that lives under your cursor. Drag a file and press Shift to see a wheel of actions.</p>
@@ -90,7 +100,7 @@
             <a class="source" href="https://github.com/CodeOfDuty007/Zest"><svg class="icon github" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> Source</a>
           </div>
         </section>
-        <section class="stage app" data-stop="2" hidden aria-labelledby="buddy-title">
+        <section class="stage app" data-stop="3" hidden aria-labelledby="buddy-title">
           <p class="kicker"><b>17 KM</b> iOS · Swift</p>
           <h2 id="buddy-title" tabindex="-1">Buddy Notes</h2>
           <p class="summary">An iPhone app that links tasks to the words behind them. I worked on transcription and speaker labels.</p>
@@ -99,7 +109,16 @@
             <a class="source" href="https://github.com/CodeOfDuty007/lenskarthack"><svg class="icon github" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> Source</a>
           </div>
         </section>
-        <section class="stage app" data-stop="3" hidden aria-labelledby="notch-title">
+        <section class="stage personal" data-stop="4" hidden aria-labelledby="highlights-title">
+          <p class="kicker"><b>22 KM</b> Achievements</p>
+          <h2 id="highlights-title" tabindex="-1">Highlights</h2>
+          <p class="summary">Our Buddy Notes update matched 348 more words to the right speaker in a test on 36 synthetic recordings.</p>
+          <div class="actions">
+            <button class="primary" type="button" data-open="journal" data-page="highlights" aria-haspopup="dialog">See the results <svg class="icon arrow-up-right" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button>
+            <button class="source" type="button" data-open="journal" data-page="work" aria-haspopup="dialog">More work <svg class="icon layers" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></button>
+          </div>
+        </section>
+        <section class="stage app" data-stop="5" hidden aria-labelledby="notch-title">
           <p class="kicker"><b>28 KM</b> macOS · AppKit</p>
           <h2 id="notch-title" tabindex="-1">NotchStation</h2>
           <p class="summary">I added a focus timer, clipboard history and a duck that closes distracting tabs to my fork of Boring Notch.</p>
@@ -108,7 +127,19 @@
             <a class="source" href="https://github.com/CodeOfDuty007/NotchStation"><svg class="icon github" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> Source</a>
           </div>
         </section>
-        <section class="stage app" data-stop="4" hidden aria-labelledby="study-title">
+        <section class="stage personal" data-stop="6" hidden aria-labelledby="outside-title">
+          <p class="kicker"><b>35 KM</b> Extracurriculars</p>
+          <h2 id="outside-title" tabindex="-1">Beyond code</h2>
+          <p class="summary">I’m into cycling, running and ultramarathons. I wanted this résumé to feel like a long day in the mountains, right down to the headlamp.</p>
+          <div class="actions">
+            <button class="primary" type="button" data-open="journal" data-page="outside" aria-haspopup="dialog">Off the clock <svg class="icon mountain-snow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4.557 12.585 3.161 3.1a1 1 0 0 0 1.475-.082l1.835-2.248a1 1 0 0 1 1.49-.068l1.407 1.438a1 1 0 0 0 1.347.076l3.821-3.114"/><path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.06.135-6 17A1 1 0 0 0 3.001 21h18a1 1 0 0 0 .941-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z"/></svg></button>
+            <button type="button" class="source change-gait"><svg class="icon bike" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17.5v-2.672a2 2 0 0 0-.586-1.414l-2.006-2.006a.5.5 0 0 1 .053-.754l3.116-2.337a.5.5 0 0 1 .716.123l1.113 1.67a2 2 0 0 0 1.664.89H17" />
+  <circle cx="16" cy="5" r="1" fill="currentColor" />
+  <circle cx="18.5" cy="17.5" r="3.5" />
+  <circle cx="5.5" cy="17.5" r="3.5" /></svg><svg class="icon runner" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="4" r="1.75"/><path d="M6 11l3-4 4.2.9L10 14l5 2.2L13 22M10 14l-3.4 4.3L2 17m11.3-8.8 3.3 4H21"/></svg> <span>Ride instead</span></button>
+          </div>
+        </section>
+        <section class="stage app" data-stop="7" hidden aria-labelledby="study-title">
           <p class="kicker"><b>42 KM</b> Research · Python</p>
           <h2 id="study-title" tabindex="-1">Photo study</h2>
           <p class="summary">Can camera settings predict a photo’s popularity? I tested six features on 24,996 Unsplash photos.</p>
@@ -117,12 +148,12 @@
             <a class="source" href="https://github.com/CodeOfDuty007/Shapley_reg_PhotoAnalysis#key-findings"><svg class="icon github" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> Analysis</a>
           </div>
         </section>
-        <section class="stage finish" data-stop="5" hidden aria-labelledby="summit-title">
+        <section class="stage finish" data-stop="8" hidden aria-labelledby="summit-title">
           <p class="kicker"><b>50 KM</b> The summit</p>
           <h2 id="summit-title" tabindex="-1">Let’s connect</h2>
-          <p class="summary">I’d love to talk Swift, cycling or ultrarunning. Find me on LinkedIn or explore my code on GitHub.</p>
+          <p class="summary">Have an idea for a Swift app, a research question or a route worth riding? I’d love to hear from you.</p>
           <div class="actions">
-            <button class="primary" type="button" data-open="about" aria-haspopup="dialog">About me <svg class="icon arrow-up-right" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button>
+            <button class="primary" type="button" data-open="about" aria-haspopup="dialog">Get in touch <svg class="icon arrow-up-right" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button>
             <a class="social" aria-label="LinkedIn profile" title="LinkedIn" href="https://www.linkedin.com/in/nikhil-khurana-96496531b/"><svg class="icon linkedin" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
             <a class="social" aria-label="GitHub profile" title="GitHub" href="https://github.com/CodeOfDuty007"><svg class="icon github" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
           </div>
@@ -146,24 +177,27 @@
               </linearGradient>
               <clipPath id="completed"><rect id="bar" width="0" height="80"/></clipPath>
             </defs>
-            <path class="elevation-fill" fill="url(#slope)" d="M0,60 3,59.8 6,61.0 9,58.1 12,59.2 17,59 20,58.3 23,58.8 26,55.9 29,56.8 32,52.7 35,51.9 38,50.4 41,50.7 44,50.0 47,46.8 50,47 53,48.2 56,50.3 59,50.2 62,47.9 65,48.6 68,50.2 72,50 75,49.0 78,44.9 81,45.2 84,43.7 87,40.6 90,39.9 93,37.1 96,36 99,37.8 102,38.6 105,38.7 108,38.1 111,39.9 114,40.6 117,43.4 120,46.5 125,46 128,46.1 131,44.0 134,39.7 137,42.3 140,38.0 143,36.5 146,36.8 149,35 152,34.6 155,34.6 160,32 163,31.8 166,32.7 169,33.8 172,37.0 175,35.3 178,37.2 181,39.5 184,40.3 187,41.5 190,42.5 193,43 196,43.6 199,43.2 202,41.8 205,41.9 208,40.9 211,40.1 214,42.1 217,41.7 222,41 225,43.4 228,44.8 231,47.1 234,47.0 239,49 242,48.2 245,49.0 250,50 253,48.9 256,48.0 259,45.8 262,43.8 265,44.8 268,42.8 271,44.0 274,40.3 277,38.2 280,40.2 283,36.6 286,36.2 289,35.9 292,33.9 295,32.9 298,32.2 301,31 304,32.6 307,31.0 310,31.1 313,31.7 316,31.5 319,34.1 322,32.4 327,32 330,30.9 333,30.8 336,29.2 340,27 343,26.2 346,26.9 351,28 354,26.1 357,28.7 360,28.0 363,25.3 366,25.3 369,22.6 372,20.0 375,22.5 378,19.0 381,19.0 384,16.5 387,15.7 390,15.7 393,17.6 397,14 400,13.3 403,18.5 406,18.6 409,16.3 412,17.5 415,17.9 418,21.5 421,21.6 424,21.2 427,24.4 430,25.7 433,25 436,25.3 439,23.8 442,26.5 445,22.0 450,22 453,23.5 456,25.5 459,22.9 462,25.0 465,26.0 468,26.7 471,28.2 474,28.5 479,31 482,30.2 485,27.5 488,29.3 491,28.7 496,28 499,29.4 502,30.1 505,30.7 508,28.7 511,32.7 514,31.7 517,34.5 520,33.6 523,33.5 526,34.9 529,35.4 532,36.7 535,36.3 538,39.1 541,39.7 544,39.8 547,40 550,38.5 553,38.6 556,39.1 560,39 563,40.5 566,39.1 569,39.5 572,35.0 575,38.5 578,39.2 581,38.3 584,39.5 587,37.9 590,37.3 595,36 598,37.3 601,37.8 604,39.9 607,35.2 610,37.1 613,38.7 616,40.7 619,42.2 622,43.6 626,42 629,40.6 632,40.8 635,42.2 638,39.2 641,38.0 644,38.6 647,36.5 650,38.4 653,35.7 656,36.2 659,36.8 663,35 666,33.0 669,30.0 672,31.2 675,30.1 678,25.1 681,25.7 684,23.6 687,20.7 690,19.7 693,18.8 696,16.4 701,14 704,13.8 707,14.5 710,16.2 713,18.4 716,18.1 721,21 724,19.5 727,21.9 730,21.1 733,19.0 736,19.8 739,17.1 742,21.1 745,14.9 748,18.6 751,18.2 755,17 758,17.8 761,19.2 764,21.3 767,22.8 772,25 775,26.1 778,24.0 781,23.7 784,25.7 787,25.0 790,22.8 795,23 798,25.4 801,24.6 804,25.7 807,25.7 810,27.8 813,26.5 816,27.5 819,27.0 822,30.6 825,30.4 828,32.6 831,31.9 834,31.4 837,34.5 840,34 843,33.2 846,32.2 849,29.6 852,29.9 855,27.8 858,27.2 861,25.7 864,26.7 869,24 872,24.3 875,26.1 878,25.8 881,25.2 884,28.3 887,27.7 890,28.5 894,30 897,29.8 900,26.9 903,26.1 906,25.8 909,24.4 912,21.1 915,21.3 918,20.4 921,17.3 926,17 929,18.0 932,17.4 935,18.3 938,16.8 941,19.0 945,19 948,15.8 951,17.7 954,14.0 957,16.4 960,14.9 963,12.5 966,11.5 969,10.9 972,8.4 975,7.5 978,7 981,5.9 984,7.3 987,7.6 990,7.9 993,9.5 996,8.5 1000,9 V80H0Z"/>
-            <path class="elevation" d="M0,60 3,59.8 6,61.0 9,58.1 12,59.2 17,59 20,58.3 23,58.8 26,55.9 29,56.8 32,52.7 35,51.9 38,50.4 41,50.7 44,50.0 47,46.8 50,47 53,48.2 56,50.3 59,50.2 62,47.9 65,48.6 68,50.2 72,50 75,49.0 78,44.9 81,45.2 84,43.7 87,40.6 90,39.9 93,37.1 96,36 99,37.8 102,38.6 105,38.7 108,38.1 111,39.9 114,40.6 117,43.4 120,46.5 125,46 128,46.1 131,44.0 134,39.7 137,42.3 140,38.0 143,36.5 146,36.8 149,35 152,34.6 155,34.6 160,32 163,31.8 166,32.7 169,33.8 172,37.0 175,35.3 178,37.2 181,39.5 184,40.3 187,41.5 190,42.5 193,43 196,43.6 199,43.2 202,41.8 205,41.9 208,40.9 211,40.1 214,42.1 217,41.7 222,41 225,43.4 228,44.8 231,47.1 234,47.0 239,49 242,48.2 245,49.0 250,50 253,48.9 256,48.0 259,45.8 262,43.8 265,44.8 268,42.8 271,44.0 274,40.3 277,38.2 280,40.2 283,36.6 286,36.2 289,35.9 292,33.9 295,32.9 298,32.2 301,31 304,32.6 307,31.0 310,31.1 313,31.7 316,31.5 319,34.1 322,32.4 327,32 330,30.9 333,30.8 336,29.2 340,27 343,26.2 346,26.9 351,28 354,26.1 357,28.7 360,28.0 363,25.3 366,25.3 369,22.6 372,20.0 375,22.5 378,19.0 381,19.0 384,16.5 387,15.7 390,15.7 393,17.6 397,14 400,13.3 403,18.5 406,18.6 409,16.3 412,17.5 415,17.9 418,21.5 421,21.6 424,21.2 427,24.4 430,25.7 433,25 436,25.3 439,23.8 442,26.5 445,22.0 450,22 453,23.5 456,25.5 459,22.9 462,25.0 465,26.0 468,26.7 471,28.2 474,28.5 479,31 482,30.2 485,27.5 488,29.3 491,28.7 496,28 499,29.4 502,30.1 505,30.7 508,28.7 511,32.7 514,31.7 517,34.5 520,33.6 523,33.5 526,34.9 529,35.4 532,36.7 535,36.3 538,39.1 541,39.7 544,39.8 547,40 550,38.5 553,38.6 556,39.1 560,39 563,40.5 566,39.1 569,39.5 572,35.0 575,38.5 578,39.2 581,38.3 584,39.5 587,37.9 590,37.3 595,36 598,37.3 601,37.8 604,39.9 607,35.2 610,37.1 613,38.7 616,40.7 619,42.2 622,43.6 626,42 629,40.6 632,40.8 635,42.2 638,39.2 641,38.0 644,38.6 647,36.5 650,38.4 653,35.7 656,36.2 659,36.8 663,35 666,33.0 669,30.0 672,31.2 675,30.1 678,25.1 681,25.7 684,23.6 687,20.7 690,19.7 693,18.8 696,16.4 701,14 704,13.8 707,14.5 710,16.2 713,18.4 716,18.1 721,21 724,19.5 727,21.9 730,21.1 733,19.0 736,19.8 739,17.1 742,21.1 745,14.9 748,18.6 751,18.2 755,17 758,17.8 761,19.2 764,21.3 767,22.8 772,25 775,26.1 778,24.0 781,23.7 784,25.7 787,25.0 790,22.8 795,23 798,25.4 801,24.6 804,25.7 807,25.7 810,27.8 813,26.5 816,27.5 819,27.0 822,30.6 825,30.4 828,32.6 831,31.9 834,31.4 837,34.5 840,34 843,33.2 846,32.2 849,29.6 852,29.9 855,27.8 858,27.2 861,25.7 864,26.7 869,24 872,24.3 875,26.1 878,25.8 881,25.2 884,28.3 887,27.7 890,28.5 894,30 897,29.8 900,26.9 903,26.1 906,25.8 909,24.4 912,21.1 915,21.3 918,20.4 921,17.3 926,17 929,18.0 932,17.4 935,18.3 938,16.8 941,19.0 945,19 948,15.8 951,17.7 954,14.0 957,16.4 960,14.9 963,12.5 966,11.5 969,10.9 972,8.4 975,7.5 978,7 981,5.9 984,7.3 987,7.6 990,7.9 993,9.5 996,8.5 1000,9"/>
-            <path class="elevation active" clip-path="url(#completed)" d="M0,60 3,59.8 6,61.0 9,58.1 12,59.2 17,59 20,58.3 23,58.8 26,55.9 29,56.8 32,52.7 35,51.9 38,50.4 41,50.7 44,50.0 47,46.8 50,47 53,48.2 56,50.3 59,50.2 62,47.9 65,48.6 68,50.2 72,50 75,49.0 78,44.9 81,45.2 84,43.7 87,40.6 90,39.9 93,37.1 96,36 99,37.8 102,38.6 105,38.7 108,38.1 111,39.9 114,40.6 117,43.4 120,46.5 125,46 128,46.1 131,44.0 134,39.7 137,42.3 140,38.0 143,36.5 146,36.8 149,35 152,34.6 155,34.6 160,32 163,31.8 166,32.7 169,33.8 172,37.0 175,35.3 178,37.2 181,39.5 184,40.3 187,41.5 190,42.5 193,43 196,43.6 199,43.2 202,41.8 205,41.9 208,40.9 211,40.1 214,42.1 217,41.7 222,41 225,43.4 228,44.8 231,47.1 234,47.0 239,49 242,48.2 245,49.0 250,50 253,48.9 256,48.0 259,45.8 262,43.8 265,44.8 268,42.8 271,44.0 274,40.3 277,38.2 280,40.2 283,36.6 286,36.2 289,35.9 292,33.9 295,32.9 298,32.2 301,31 304,32.6 307,31.0 310,31.1 313,31.7 316,31.5 319,34.1 322,32.4 327,32 330,30.9 333,30.8 336,29.2 340,27 343,26.2 346,26.9 351,28 354,26.1 357,28.7 360,28.0 363,25.3 366,25.3 369,22.6 372,20.0 375,22.5 378,19.0 381,19.0 384,16.5 387,15.7 390,15.7 393,17.6 397,14 400,13.3 403,18.5 406,18.6 409,16.3 412,17.5 415,17.9 418,21.5 421,21.6 424,21.2 427,24.4 430,25.7 433,25 436,25.3 439,23.8 442,26.5 445,22.0 450,22 453,23.5 456,25.5 459,22.9 462,25.0 465,26.0 468,26.7 471,28.2 474,28.5 479,31 482,30.2 485,27.5 488,29.3 491,28.7 496,28 499,29.4 502,30.1 505,30.7 508,28.7 511,32.7 514,31.7 517,34.5 520,33.6 523,33.5 526,34.9 529,35.4 532,36.7 535,36.3 538,39.1 541,39.7 544,39.8 547,40 550,38.5 553,38.6 556,39.1 560,39 563,40.5 566,39.1 569,39.5 572,35.0 575,38.5 578,39.2 581,38.3 584,39.5 587,37.9 590,37.3 595,36 598,37.3 601,37.8 604,39.9 607,35.2 610,37.1 613,38.7 616,40.7 619,42.2 622,43.6 626,42 629,40.6 632,40.8 635,42.2 638,39.2 641,38.0 644,38.6 647,36.5 650,38.4 653,35.7 656,36.2 659,36.8 663,35 666,33.0 669,30.0 672,31.2 675,30.1 678,25.1 681,25.7 684,23.6 687,20.7 690,19.7 693,18.8 696,16.4 701,14 704,13.8 707,14.5 710,16.2 713,18.4 716,18.1 721,21 724,19.5 727,21.9 730,21.1 733,19.0 736,19.8 739,17.1 742,21.1 745,14.9 748,18.6 751,18.2 755,17 758,17.8 761,19.2 764,21.3 767,22.8 772,25 775,26.1 778,24.0 781,23.7 784,25.7 787,25.0 790,22.8 795,23 798,25.4 801,24.6 804,25.7 807,25.7 810,27.8 813,26.5 816,27.5 819,27.0 822,30.6 825,30.4 828,32.6 831,31.9 834,31.4 837,34.5 840,34 843,33.2 846,32.2 849,29.6 852,29.9 855,27.8 858,27.2 861,25.7 864,26.7 869,24 872,24.3 875,26.1 878,25.8 881,25.2 884,28.3 887,27.7 890,28.5 894,30 897,29.8 900,26.9 903,26.1 906,25.8 909,24.4 912,21.1 915,21.3 918,20.4 921,17.3 926,17 929,18.0 932,17.4 935,18.3 938,16.8 941,19.0 945,19 948,15.8 951,17.7 954,14.0 957,16.4 960,14.9 963,12.5 966,11.5 969,10.9 972,8.4 975,7.5 978,7 981,5.9 984,7.3 987,7.6 990,7.9 993,9.5 996,8.5 1000,9"/>
+            <path class="elevation-fill" fill="url(#slope)" d="M0,60 3,59.8 6,61.0 9,58.1 12,59.2 17,59 20,58.3 23,58.8 26,55.9 29,56.8 32,52.7 35,51.9 38,50.4 41,50.7 44,50.0 47,46.8 50,47 53,48.2 56,50.3 59,50.2 62,47.9 65,48.6 68,50.2 72,50 75,48.2 80,43 83,40.1 86,40.8 89,39.8 92,37.1 96,36 99,37.4 102,37.4 105,39.9 108,40.7 111,40.8 114,40.2 117,41.9 120,42.6 125,46 128,44.8 131,45.5 134,43.3 137,41.3 140,36.9 143,39.6 146,35.2 149,35 152,33.0 155,33.8 160,32 163,33.4 166,35.3 169,33.8 172,34.7 175,35.8 178,39.0 181,37.3 184,39.2 187,41.5 190,42.3 193,43 196,43.3 199,43.1 202,43.1 205,42.8 208,41.4 211,41.5 214,40.5 217,39.7 222,41 225,43.0 228,44.2 231,46.2 234,47.6 239,49 242,51.1 245,49.9 250,50 253,47.8 256,47.2 259,46.7 262,45.8 265,43.6 268,41.6 271,42.6 274,40.6 277,41.8 280,38.1 283,36.0 286,37.9 289,34.3 292,33.9 295,33.6 298,31.7 301,31 304,30.7 307,31.3 310,32.8 313,31.2 316,31.3 319,31.9 322,31.7 327,32 330,33.2 333,30.3 336,28.6 340,27 343,28.4 346,28.2 351,28 354,26.0 357,25.5 360,24.3 363,26.9 366,26.2 369,23.4 372,23.4 375,20.8 378,18.2 381,20.6 384,17.2 387,17.1 390,14.6 393,13.9 397,14 400,14.5 403,18.2 406,15.1 409,20.3 412,20.5 415,18.2 418,19.3 421,19.7 424,23.3 427,23.4 430,23.0 433,25 436,25.8 440,24 443,25.0 446,23.6 450,22 453,22.8 456,26.9 459,23.9 462,26.3 465,28.3 468,25.7 471,27.8 474,28.8 479,31 482,29.6 485,29.6 488,28.5 491,28.6 496,28 499,26.2 502,29.3 505,29.9 508,31.5 511,32.3 514,32.8 517,30.8 520,34.8 523,33.9 526,36.6 529,35.7 532,35.6 535,37.0 538,37.6 541,38.8 544,38.4 547,40 550,41.0 553,40.6 556,39.8 560,39 563,37.4 566,37.6 569,38.0 572,39.7 575,38.3 578,38.7 581,34.2 584,37.7 587,38.4 590,37.5 595,36 598,39.2 601,38.4 604,38.6 607,39.0 610,39.5 613,41.6 616,37.0 619,38.8 622,40.5 626,42 629,42.1 632,42.4 635,42.6 638,38.9 641,39.1 644,40.5 647,37.5 650,36.3 653,36.9 656,34.8 659,36.7 663,35 666,32.1 669,31.5 672,30.9 675,27.9 678,24.8 681,25.9 684,24.8 687,19.8 690,20.3 693,18.2 696,15.2 700,14 703,14.6 706,16.4 709,16.6 712,16.8 715,17.4 718,19.1 721,21 724,20.8 727,19.2 730,18.8 733,21.2 736,20.4 739,18.3 742,19.1 745,16.4 748,20.4 751,14.2 755,17 758,19.2 761,20.6 764,20.6 767,22.1 772,25 775,24.8 778,24.6 781,25.6 784,23.5 787,23.1 790,25.2 795,23 798,25.0 801,23.9 804,26.9 807,26.1 810,27.2 813,27.2 816,29.3 819,28.0 822,29.0 825,28.5 828,32.0 831,31.9 834,34.1 837,33.4 840,34 843,31.8 846,33.2 849,31.1 852,30.2 855,27.5 858,27.8 861,25.7 864,25.2 869,24 872,23.7 875,26.5 878,25.8 881,27.5 884,27.2 887,26.6 890,29.7 894,30 897,28.2 900,27.0 903,27.3 906,24.5 909,23.7 912,23.3 915,21.9 918,18.6 921,18.9 926,17 929,17.5 932,15.9 935,18.6 938,18.1 941,18.9 945,19 948,16.5 951,17.2 954,13.6 957,15.5 960,11.8 963,14.2 966,12.7 969,10.3 972,9.3 975,8.7 978,7 981,6.5 984,7.0 987,6.5 990,7.9 993,8.2 996,8.4 1000,9 V80H0Z"/>
+            <path class="elevation" d="M0,60 3,59.8 6,61.0 9,58.1 12,59.2 17,59 20,58.3 23,58.8 26,55.9 29,56.8 32,52.7 35,51.9 38,50.4 41,50.7 44,50.0 47,46.8 50,47 53,48.2 56,50.3 59,50.2 62,47.9 65,48.6 68,50.2 72,50 75,48.2 80,43 83,40.1 86,40.8 89,39.8 92,37.1 96,36 99,37.4 102,37.4 105,39.9 108,40.7 111,40.8 114,40.2 117,41.9 120,42.6 125,46 128,44.8 131,45.5 134,43.3 137,41.3 140,36.9 143,39.6 146,35.2 149,35 152,33.0 155,33.8 160,32 163,33.4 166,35.3 169,33.8 172,34.7 175,35.8 178,39.0 181,37.3 184,39.2 187,41.5 190,42.3 193,43 196,43.3 199,43.1 202,43.1 205,42.8 208,41.4 211,41.5 214,40.5 217,39.7 222,41 225,43.0 228,44.2 231,46.2 234,47.6 239,49 242,51.1 245,49.9 250,50 253,47.8 256,47.2 259,46.7 262,45.8 265,43.6 268,41.6 271,42.6 274,40.6 277,41.8 280,38.1 283,36.0 286,37.9 289,34.3 292,33.9 295,33.6 298,31.7 301,31 304,30.7 307,31.3 310,32.8 313,31.2 316,31.3 319,31.9 322,31.7 327,32 330,33.2 333,30.3 336,28.6 340,27 343,28.4 346,28.2 351,28 354,26.0 357,25.5 360,24.3 363,26.9 366,26.2 369,23.4 372,23.4 375,20.8 378,18.2 381,20.6 384,17.2 387,17.1 390,14.6 393,13.9 397,14 400,14.5 403,18.2 406,15.1 409,20.3 412,20.5 415,18.2 418,19.3 421,19.7 424,23.3 427,23.4 430,23.0 433,25 436,25.8 440,24 443,25.0 446,23.6 450,22 453,22.8 456,26.9 459,23.9 462,26.3 465,28.3 468,25.7 471,27.8 474,28.8 479,31 482,29.6 485,29.6 488,28.5 491,28.6 496,28 499,26.2 502,29.3 505,29.9 508,31.5 511,32.3 514,32.8 517,30.8 520,34.8 523,33.9 526,36.6 529,35.7 532,35.6 535,37.0 538,37.6 541,38.8 544,38.4 547,40 550,41.0 553,40.6 556,39.8 560,39 563,37.4 566,37.6 569,38.0 572,39.7 575,38.3 578,38.7 581,34.2 584,37.7 587,38.4 590,37.5 595,36 598,39.2 601,38.4 604,38.6 607,39.0 610,39.5 613,41.6 616,37.0 619,38.8 622,40.5 626,42 629,42.1 632,42.4 635,42.6 638,38.9 641,39.1 644,40.5 647,37.5 650,36.3 653,36.9 656,34.8 659,36.7 663,35 666,32.1 669,31.5 672,30.9 675,27.9 678,24.8 681,25.9 684,24.8 687,19.8 690,20.3 693,18.2 696,15.2 700,14 703,14.6 706,16.4 709,16.6 712,16.8 715,17.4 718,19.1 721,21 724,20.8 727,19.2 730,18.8 733,21.2 736,20.4 739,18.3 742,19.1 745,16.4 748,20.4 751,14.2 755,17 758,19.2 761,20.6 764,20.6 767,22.1 772,25 775,24.8 778,24.6 781,25.6 784,23.5 787,23.1 790,25.2 795,23 798,25.0 801,23.9 804,26.9 807,26.1 810,27.2 813,27.2 816,29.3 819,28.0 822,29.0 825,28.5 828,32.0 831,31.9 834,34.1 837,33.4 840,34 843,31.8 846,33.2 849,31.1 852,30.2 855,27.5 858,27.8 861,25.7 864,25.2 869,24 872,23.7 875,26.5 878,25.8 881,27.5 884,27.2 887,26.6 890,29.7 894,30 897,28.2 900,27.0 903,27.3 906,24.5 909,23.7 912,23.3 915,21.9 918,18.6 921,18.9 926,17 929,17.5 932,15.9 935,18.6 938,18.1 941,18.9 945,19 948,16.5 951,17.2 954,13.6 957,15.5 960,11.8 963,14.2 966,12.7 969,10.3 972,9.3 975,8.7 978,7 981,6.5 984,7.0 987,6.5 990,7.9 993,8.2 996,8.4 1000,9"/>
+            <path class="elevation active" clip-path="url(#completed)" d="M0,60 3,59.8 6,61.0 9,58.1 12,59.2 17,59 20,58.3 23,58.8 26,55.9 29,56.8 32,52.7 35,51.9 38,50.4 41,50.7 44,50.0 47,46.8 50,47 53,48.2 56,50.3 59,50.2 62,47.9 65,48.6 68,50.2 72,50 75,48.2 80,43 83,40.1 86,40.8 89,39.8 92,37.1 96,36 99,37.4 102,37.4 105,39.9 108,40.7 111,40.8 114,40.2 117,41.9 120,42.6 125,46 128,44.8 131,45.5 134,43.3 137,41.3 140,36.9 143,39.6 146,35.2 149,35 152,33.0 155,33.8 160,32 163,33.4 166,35.3 169,33.8 172,34.7 175,35.8 178,39.0 181,37.3 184,39.2 187,41.5 190,42.3 193,43 196,43.3 199,43.1 202,43.1 205,42.8 208,41.4 211,41.5 214,40.5 217,39.7 222,41 225,43.0 228,44.2 231,46.2 234,47.6 239,49 242,51.1 245,49.9 250,50 253,47.8 256,47.2 259,46.7 262,45.8 265,43.6 268,41.6 271,42.6 274,40.6 277,41.8 280,38.1 283,36.0 286,37.9 289,34.3 292,33.9 295,33.6 298,31.7 301,31 304,30.7 307,31.3 310,32.8 313,31.2 316,31.3 319,31.9 322,31.7 327,32 330,33.2 333,30.3 336,28.6 340,27 343,28.4 346,28.2 351,28 354,26.0 357,25.5 360,24.3 363,26.9 366,26.2 369,23.4 372,23.4 375,20.8 378,18.2 381,20.6 384,17.2 387,17.1 390,14.6 393,13.9 397,14 400,14.5 403,18.2 406,15.1 409,20.3 412,20.5 415,18.2 418,19.3 421,19.7 424,23.3 427,23.4 430,23.0 433,25 436,25.8 440,24 443,25.0 446,23.6 450,22 453,22.8 456,26.9 459,23.9 462,26.3 465,28.3 468,25.7 471,27.8 474,28.8 479,31 482,29.6 485,29.6 488,28.5 491,28.6 496,28 499,26.2 502,29.3 505,29.9 508,31.5 511,32.3 514,32.8 517,30.8 520,34.8 523,33.9 526,36.6 529,35.7 532,35.6 535,37.0 538,37.6 541,38.8 544,38.4 547,40 550,41.0 553,40.6 556,39.8 560,39 563,37.4 566,37.6 569,38.0 572,39.7 575,38.3 578,38.7 581,34.2 584,37.7 587,38.4 590,37.5 595,36 598,39.2 601,38.4 604,38.6 607,39.0 610,39.5 613,41.6 616,37.0 619,38.8 622,40.5 626,42 629,42.1 632,42.4 635,42.6 638,38.9 641,39.1 644,40.5 647,37.5 650,36.3 653,36.9 656,34.8 659,36.7 663,35 666,32.1 669,31.5 672,30.9 675,27.9 678,24.8 681,25.9 684,24.8 687,19.8 690,20.3 693,18.2 696,15.2 700,14 703,14.6 706,16.4 709,16.6 712,16.8 715,17.4 718,19.1 721,21 724,20.8 727,19.2 730,18.8 733,21.2 736,20.4 739,18.3 742,19.1 745,16.4 748,20.4 751,14.2 755,17 758,19.2 761,20.6 764,20.6 767,22.1 772,25 775,24.8 778,24.6 781,25.6 784,23.5 787,23.1 790,25.2 795,23 798,25.0 801,23.9 804,26.9 807,26.1 810,27.2 813,27.2 816,29.3 819,28.0 822,29.0 825,28.5 828,32.0 831,31.9 834,34.1 837,33.4 840,34 843,31.8 846,33.2 849,31.1 852,30.2 855,27.5 858,27.8 861,25.7 864,25.2 869,24 872,23.7 875,26.5 878,25.8 881,27.5 884,27.2 887,26.6 890,29.7 894,30 897,28.2 900,27.0 903,27.3 906,24.5 909,23.7 912,23.3 915,21.9 918,18.6 921,18.9 926,17 929,17.5 932,15.9 935,18.6 938,18.1 941,18.9 945,19 948,16.5 951,17.2 954,13.6 957,15.5 960,11.8 963,14.2 966,12.7 969,10.3 972,9.3 975,8.7 978,7 981,6.5 984,7.0 987,6.5 990,7.9 993,8.2 996,8.4 1000,9"/>
           </svg>
-          <button type="button" data-go="0" class="pin" style="--x:0%;--y:75.0%" aria-label="0 km, Trailhead" aria-current="step"><span aria-hidden="true">0 km · Trailhead</span></button>
-          <button type="button" data-go="1" class="pin" style="--x:16%;--y:40.0%" aria-label="8 km, Zest"><span aria-hidden="true">8 km · Zest</span></button>
-          <button type="button" data-go="2" class="pin" style="--x:34%;--y:33.75%" aria-label="17 km, Buddy Notes"><span aria-hidden="true">17 km · Buddy Notes</span></button>
-          <button type="button" data-go="3" class="pin" style="--x:56%;--y:48.75%" aria-label="28 km, NotchStation"><span aria-hidden="true">28 km · NotchStation</span></button>
-          <button type="button" data-go="4" class="pin" style="--x:84%;--y:42.5%" aria-label="42 km, Photo study"><span aria-hidden="true">42 km · Photo study</span></button>
-          <button type="button" data-go="5" class="pin" style="--x:100%;--y:11.25%" aria-label="50 km, About me"><span aria-hidden="true">50 km · About me</span></button>
+          <button type="button" data-go="0" class="pin" data-slug="trailhead" data-panel="" data-km="0" data-name="Trailhead" style="--x:0%;--y:75.0%" aria-label="0 km, Trailhead" aria-current="step"><span aria-hidden="true">0 km · Trailhead</span></button>
+          <button type="button" data-go="1" class="pin" data-slug="interests" data-panel="journal" data-km="4" data-name="About me" style="--x:8%;--y:53.75%" aria-label="4 km, About me"><span aria-hidden="true">4 km · About me</span></button>
+          <button type="button" data-go="2" class="pin" data-slug="zest" data-panel="zest" data-km="8" data-name="Zest" style="--x:16%;--y:40.0%" aria-label="8 km, Zest"><span aria-hidden="true">8 km · Zest</span></button>
+          <button type="button" data-go="3" class="pin" data-slug="buddy-notes" data-panel="buddy-notes" data-km="17" data-name="Buddy Notes" style="--x:34%;--y:33.75%" aria-label="17 km, Buddy Notes"><span aria-hidden="true">17 km · Buddy Notes</span></button>
+          <button type="button" data-go="4" class="pin" data-slug="highlights" data-panel="journal" data-km="22" data-name="Highlights" style="--x:44%;--y:30.0%" aria-label="22 km, Highlights"><span aria-hidden="true">22 km · Highlights</span></button>
+          <button type="button" data-go="5" class="pin" data-slug="notchstation" data-panel="notchstation" data-km="28" data-name="NotchStation" style="--x:56%;--y:48.75%" aria-label="28 km, NotchStation"><span aria-hidden="true">28 km · NotchStation</span></button>
+          <button type="button" data-go="6" class="pin" data-slug="outside" data-panel="journal" data-km="35" data-name="Beyond code" style="--x:70%;--y:17.5%" aria-label="35 km, Beyond code"><span aria-hidden="true">35 km · Beyond code</span></button>
+          <button type="button" data-go="7" class="pin" data-slug="research" data-panel="analysis" data-km="42" data-name="Photo study" style="--x:84%;--y:42.5%" aria-label="42 km, Photo study"><span aria-hidden="true">42 km · Photo study</span></button>
+          <button type="button" data-go="8" class="pin" data-slug="summit" data-panel="about" data-km="50" data-name="Summit" style="--x:100%;--y:11.25%" aria-label="50 km, Summit"><span aria-hidden="true">50 km · Summit</span></button>
         </nav>
         <div class="distance" aria-hidden="true"><span id="km">0.0</span> <span class="total">/ 50 km</span></div>
         <div class="stepper">
           <button class="step previous" type="button" aria-label="Previous checkpoint" title="Previous checkpoint" disabled><svg class="icon arrow-left" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
-          <button class="step next" type="button" aria-label="Next stop, Zest" title="Next stop, Zest"><svg class="icon arrow-right" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><svg class="icon rotate-ccw" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
+          <button class="step next" type="button" aria-label="Next stop, About me" title="Next stop, About me"><svg class="icon arrow-right" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><svg class="icon rotate-ccw" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
         </div>
       </div>
-      <p class="sr-only" id="directions">Scroll, swipe, use the arrow keys or select a checkpoint to explore six stops. Select the rider to switch between riding and running. The résumé PDF is always available in the header.</p>
+      <p class="sr-only" id="directions">Scroll, swipe, use the arrow keys or select a checkpoint to explore nine stops. Select the rider to switch between riding and running. Open My story for interests, achievements and extracurriculars. The résumé PDF is always available in the header.</p>
       <p class="sr-only" role="status" id="announce"></p>
     </section>
         <article class="plain" aria-labelledby="plain-name">
@@ -172,30 +206,51 @@
         <p>iOS &amp; macOS Developer</p>
       </div>
       <div class="plain-links">
-        <a href="Nikhil-Khurana-Resume.pdf" download><svg class="icon download" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Résumé PDF</a>
+        <a href="Nikhil-Khurana-Resume.pdf?v=journal" download><svg class="icon download" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Résumé PDF</a>
+        <a href="https://codeofduty007.github.io/"><svg class="icon mountain-snow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4.557 12.585 3.161 3.1a1 1 0 0 0 1.475-.082l1.835-2.248a1 1 0 0 1 1.49-.068l1.407 1.438a1 1 0 0 0 1.347.076l3.821-3.114"/><path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.06.135-6 17A1 1 0 0 0 3.001 21h18a1 1 0 0 0 .941-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z"/></svg> codeofduty007.github.io</a>
         <a href="https://github.com/CodeOfDuty007"><svg class="icon github" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> GitHub</a>
         <a href="https://www.linkedin.com/in/nikhil-khurana-96496531b/"><svg class="icon linkedin" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg> LinkedIn</a>
       </div>
-      <p>I build native Swift apps for the iPhone and Mac. Away from my desk, I’m into cycling and ultrarunning.</p>
+      <p>I build Swift apps for iPhone and Mac. I’m interested in interaction design, on-device speech recognition and testing machine learning models on new data. Away from my desk, I cycle and run.</p>
       <h2>Swift projects</h2>
       <section>
         <h3><a href="https://github.com/CodeOfDuty007/Zest">Zest <svg class="icon arrow-up-right" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a> <span>macOS · SwiftUI · ImageIO · PDFKit</span></h3>
-        <p>I built a wheel of file actions that appears under the pointer during a drag. The conversion router checks all selected files and allows a two-step conversion only through a lossless intermediate format. I covered 15 routing scenarios in XCTest.</p>
+        <p>I built a wheel of file actions that appears under the pointer during a drag. Zest converts up to four files in parallel. I tested 15 routing scenarios in XCTest, including two-step conversions that require a lossless intermediate format.</p>
       </section>
       <section>
         <h3><a href="https://github.com/CodeOfDuty007/lenskarthack">Buddy Notes <svg class="icon arrow-up-right" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a> <span>iOS · Swift · On-device speech</span></h3>
-        <p>I worked on the speech pipeline for a team app that links tasks to a transcript. On 36 synthetic recordings, our revised pipeline assigned 88.4% of 3,526 matched words to the right speaker, up from 78.6%.</p>
+        <p>I worked on transcription and speaker labels for a team app that links tasks to the original conversation. On 36 synthetic recordings, our <a href="https://github.com/CodeOfDuty007/lenskarthack/blob/main/BuddyNotesIOS/Speaker-evaluation.md">revised pipeline</a> correctly attributed 348 more words. Accuracy rose from 78.6% to 88.4% of 3,526 matched words.</p>
       </section>
       <section>
         <h3><a href="https://github.com/CodeOfDuty007/NotchStation">NotchStation <svg class="icon arrow-up-right" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a> <span>macOS · SwiftUI · AppKit · Combine</span></h3>
-        <p>I extended Boring Notch with clipboard history, a screenshot tray, a deadline-based focus timer and a duck that closes distracting tabs. I added six XCTest cases for screenshot transfers.</p>
+        <p>I extended Boring Notch with clipboard history, a screenshot tray and a focus timer. I <a href="https://github.com/CodeOfDuty007/NotchStation/pull/12">fixed a drag-and-drop bug</a> that could discard untransferred screenshots and added six regression tests.</p>
       </section>
       <h2>Research</h2>
       <section>
         <h3><a href="https://github.com/CodeOfDuty007/Shapley_reg_PhotoAnalysis#key-findings">Predicting photo downloads <svg class="icon arrow-up-right" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a> <span>Python · XGBoost · SHAP</span></h3>
-        <p>I analyzed 24,996 Unsplash photos. Aperture had the strongest influence on the model. On 2,500 unseen photos, combining a random forest and XGBoost reduced mean absolute error for log(1 + downloads) by 2.41% compared with predicting the training mean.</p>
+        <p>I analyzed 24,996 Unsplash photos. On 2,500 unseen images, a random forest and XGBoost ensemble cut mean absolute error for log(1 + downloads) by 2.41% versus predicting the training mean.</p>
       </section>
-      <a class="plain-address" href="https://codeofduty007.github.io/">codeofduty007.github.io</a>
+      <section>
+        <h3><a href="https://github.com/CodeOfDuty007/guardrail-robustness-testbench">Evaluating AI responses <svg class="icon arrow-up-right" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a> <span>Python · Model evaluation</span></h3>
+        <p>I compared exact phrase matches with a separate assessment of meaning and kept disagreements visible for human review.</p>
+      </section>
+      <h2>Other projects</h2>
+      <dl class="plain-items">
+        <div><dt><a href="https://github.com/CodeOfDuty007/chatterbox">Chatterbox</a></dt><dd>I configured push-to-talk dictation in a macOS fork of VoiceInk.</dd></div>
+        <div><dt><a href="https://github.com/CodeOfDuty007/HTML_-to_WEBFLOW-converter">HTML to Webflow</a></dt><dd>I built a TypeScript and React extension to turn HTML into editable elements.</dd></div>
+        <div><dt><a href="https://github.com/CodeOfDuty007/osdl_project_Nikhil">HotelOS</a></dt><dd>I built a JavaFX app for bookings, receipts and local SQLite storage.</dd></div>
+      </dl>
+      <h2>Extracurriculars and interests</h2>
+      <dl class="plain-items">
+        <div><dt><a href="https://github.com/CodeOfDuty007/HoneyPot_Hackathon">Hackathon</a></dt><dd>I worked on M.A.N.T.I.S., a dashboard for reviewing a timeline of events.</dd></div>
+        <div><dt><a href="https://github.com/CodeOfDuty007#about-me">Creative coding</a></dt><dd>I turned my GitHub profile into Night Shift, a three-puzzle game about a lost duck.</dd></div>
+        <div><dt><a href="https://codeofduty007.github.io/#outside/details">Endurance sports</a></dt><dd>Cycling, running and ultramarathons inspired my virtual 50 km route.</dd></div>
+      </dl>
+      <h2>Technical skills</h2>
+      <dl class="plain-items">
+        <div><dt>Development</dt><dd>Swift, SwiftUI, AppKit, Combine, Xcode, XCTest, TypeScript, React, Java, SQLite</dd></div>
+        <div><dt>Media and data</dt><dd>ImageIO, PDFKit, FFmpeg, Python, scikit-learn, XGBoost, SHAP</dd></div>
+      </dl>
     </article>
 
   </main>
@@ -215,19 +270,22 @@
           <path d="M2 49H16m26 0H56M9 29l7 7m26 26 7 7M9 69l7-7m26-26 7-7" stroke="currentColor" stroke-width="1.6"/>
         </svg>
         <svg class="road wide" viewBox="0 0 1000 500" aria-hidden="true" preserveAspectRatio="none">
-          <path id="main-trail" d="M120 385C175 390 150 446 247 434S325 365 386 380Q432 394 450 360C488 302 513 397 545 384S620 423 680 417Q733 397 760 413T810 410Q838 409 848 368C853 332 921 358 907 317S816 257 774 276C722 296 735 237 677 240Q625 214 580 230C522 244 523 273 468 264S420 304 369 266Q343 253 309 264C263 258 269 225 231 218S227 169 240 155Q247 145 303 144C359 145 329 79 401 73S463 154 516 130Q541 116 553 90T635 63C674 79 650 111 695 112Q714 109 750 105"/>
+          <path id="main-trail" d="M100 415Q148 452 187 419T277 413Q309 419 344 402C385 382 412 467 476 440Q499 428 583 426T683 409C742 360 801 456 850 418Q932 365 860 328Q801 299 785 259C760 204 714 309 659 267Q622 233 560 263T494 270C438 256 441 218 384 257Q325 308 255 266C185 221 141 285 131 224S223 162 246 129Q303 58 356 96T470 120Q509 100 555 108T665 124Q727 139 760 102T875 109"/>
           <use href="#main-trail"/>
         </svg>
         <svg class="road narrow" viewBox="0 0 400 600" aria-hidden="true" preserveAspectRatio="none">
-          <path id="phone-trail" d="M108 570Q136 547 184 558C257 577 244 522 293 526Q356 525 276 480Q257 471 221 473C144 468 203 420 138 427Q78 441 128 390Q140 373 172 376C240 384 188 326 266 332Q350 340 272 288Q246 262 218 272C171 277 209 224 124 237Q54 242 128 186Q148 172 184 183C232 196 194 131 267 134Q370 131 276 90"/>
+          <path id="phone-trail" d="M100 570Q129 542 170 549T236 532Q250 514 288 510Q377 499 299 469Q251 442 214 458T122 450Q43 430 115 408C181 394 190 439 230 411Q258 390 296 390Q370 362 306 340C239 321 251 366 200 351Q173 332 110 330C42 332 42 285 117 288Q160 297 209 281Q249 259 284 270Q348 275 310 233Q297 219 223 227Q177 237 158 223T118 210Q59 213 71 184Q102 155 166 174Q214 187 229 164T292 150Q362 127 298 105Q267 95 241 111T181 99Q166 85 124 90"/>
           <use href="#phone-trail"/>
         </svg>
-        <button class="map-point" type="button" data-go="0" style="--x:12%;--y:77%;--mx:27%;--my:95%"><span><b>00 km</b> Trailhead</span></button>
-        <button class="map-point" type="button" data-go="1" style="--x:45%;--y:72%;--mx:69%;--my:80%"><span><b>08 km</b> Zest</span></button>
-        <button class="map-point" type="button" data-go="2" style="--x:81%;--y:82%;--mx:32%;--my:65%"><span><b>17 km</b> Buddy Notes</span></button>
-        <button class="map-point" type="button" data-go="3" style="--x:58%;--y:46%;--mx:68%;--my:48%"><span><b>28 km</b> NotchStation</span></button>
-        <button class="map-point" type="button" data-go="4" style="--x:24%;--y:31%;--mx:32%;--my:31%"><span><b>42 km</b> Photo study</span></button>
-        <button class="map-point" type="button" data-go="5" style="--x:75%;--y:21%;--mx:69%;--my:15%"><span><b>50 km</b> About me</span></button>
+        <button class="map-point" type="button" data-go="0" style="--x:10%;--y:83%;--mx:25%;--my:95%"><span><b>00 km</b> Trailhead</span></button>
+        <button class="map-point" type="button" data-go="1" style="--x:34.4%;--y:80.4%;--mx:72%;--my:85%"><span><b>04 km</b> About me</span></button>
+        <button class="map-point" type="button" data-go="2" style="--x:58.3%;--y:85.2%;--mx:30.5%;--my:75%"><span><b>08 km</b> Zest</span></button>
+        <button class="map-point" type="button" data-go="3" style="--x:85%;--y:83.6%;--mx:74%;--my:65%"><span><b>17 km</b> Buddy Notes</span></button>
+        <button class="map-point" type="button" data-go="4" style="--x:78.5%;--y:51.8%;--mx:27.5%;--my:55%"><span><b>22 km</b> Highlights</span></button>
+        <button class="map-point" type="button" data-go="5" style="--x:49.4%;--y:54%;--mx:71%;--my:45%"><span><b>28 km</b> NotchStation</span></button>
+        <button class="map-point" type="button" data-go="6" style="--x:25.5%;--y:53.2%;--mx:29.5%;--my:35%"><span><b>35 km</b> Beyond code</span></button>
+        <button class="map-point" type="button" data-go="7" style="--x:47%;--y:24%;--mx:73%;--my:25%"><span><b>42 km</b> Photo study</span></button>
+        <button class="map-point" type="button" data-go="8" style="--x:87.5%;--y:21.8%;--mx:31%;--my:15%"><span><b>50 km</b> Summit</span></button>
       </nav>
       <div class="map-foot"><span><svg class="icon signpost" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13v8"/><path d="M12 3v3"/><path d="M2.354 10.354a1.207 1.207 0 0 1 0-1.708l2.06-2.06A2 2 0 0 1 5.828 6h12.344a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H5.828a2 2 0 0 1-1.414-.586z"/></svg> Pick a stop to travel there</span><span><svg class="icon bike" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17.5v-2.672a2 2 0 0 0-.586-1.414l-2.006-2.006a.5.5 0 0 1 .053-.754l3.116-2.337a.5.5 0 0 1 .716.123l1.113 1.67a2 2 0 0 0 1.664.89H17" />
   <circle cx="16" cy="5" r="1" fill="currentColor" />
@@ -372,6 +430,8 @@
 
       <h3>What does 2.41% mean?</h3>
       <p>On 2,500 unseen images, averaging the predictions from a random forest and XGBoost cut mean absolute error by just 2.41% compared with using the training mean. I measured downloads on a log scale.</p>
+      <h3>Another question I’ve tested</h3>
+      <p>Does an exact phrase in an AI reply always mean what a reviewer thinks it does? My <a href="https://github.com/CodeOfDuty007/guardrail-robustness-testbench">evaluation project</a> shows the text match next to a separate judgment of meaning.</p>
       <div class="source-links">
         <a class="primary" href="https://github.com/CodeOfDuty007/Shapley_reg_PhotoAnalysis#key-findings"><svg class="icon github" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> Read the analysis</a>
       </div>
@@ -381,19 +441,165 @@
     <div class="sheet">
       <div class="sheet-head">
         <span><svg class="icon mountain-snow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4.557 12.585 3.161 3.1a1 1 0 0 0 1.475-.082l1.835-2.248a1 1 0 0 1 1.49-.068l1.407 1.438a1 1 0 0 0 1.347.076l3.821-3.114"/><path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.06.135-6 17A1 1 0 0 0 3.001 21h18a1 1 0 0 0 .941-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z"/></svg> 50 km · The summit</span>
-        <button class="close" type="button" aria-label="Close about me" autofocus><svg class="icon x" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+        <button class="close" type="button" aria-label="Close contact details" autofocus><svg class="icon x" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
       <h2 id="detail-about">Nikhil Khurana</h2>
-      <p>I build iOS and macOS apps in Swift. I like working on the small decisions people notice every day, like which actions appear under the pointer and whether a timer still reads correctly when a Mac wakes up.</p>
-      <p>Cycling and ultrarunning inspired this route. I wanted to bring a little of the feeling of a long climb and the view at the top into my résumé.</p>
+      <p>I’m Nikhil, an iOS and macOS developer. LinkedIn is the best place to start a conversation. You can also find my projects and research on GitHub.</p>
       <dl class="tools">
         <div><dt>Apple platforms</dt><dd>Swift, SwiftUI, AppKit, Combine, PDFKit, ImageIO, XCTest</dd></div>
-        <div><dt>Research</dt><dd>Python, XGBoost, SHAP</dd></div>
+        <div><dt>Research</dt><dd>Python, scikit-learn, XGBoost, SHAP</dd></div>
+        <div><dt>Web &amp; desktop</dt><dd>TypeScript, React, Java, JavaFX, SQLite</dd></div>
       </dl>
       <div class="source-links">
         <a class="primary" href="https://www.linkedin.com/in/nikhil-khurana-96496531b/"><svg class="icon linkedin" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg> LinkedIn <svg class="icon arrow-up-right" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
         <a class="inline-link" href="https://github.com/CodeOfDuty007"><svg class="icon github" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> GitHub</a>
-        <a class="inline-link" href="Nikhil-Khurana-Resume.pdf" download><svg class="icon download" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Résumé PDF</a>
+        <a class="inline-link" href="Nikhil-Khurana-Resume.pdf?v=journal" download><svg class="icon download" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Résumé PDF</a>
+      </div>
+    </div>
+  </dialog>
+
+    <dialog id="panel-journal" aria-labelledby="journal-title">
+    <div class="journal">
+      <div class="journal-head">
+        <h2 class="sr-only" id="journal-title">My story</h2>
+        <div role="tablist" aria-label="My story">
+          <button type="button" role="tab" id="tab-interests" aria-selected="true" aria-controls="entry-interests" data-tab="interests">Interests</button>
+          <button type="button" role="tab" id="tab-highlights" aria-selected="false" aria-controls="entry-highlights" data-tab="highlights" tabindex="-1">Highlights</button>
+          <button type="button" role="tab" id="tab-work" aria-selected="false" aria-controls="entry-work" data-tab="work" tabindex="-1">More work</button>
+          <button type="button" role="tab" id="tab-outside" aria-selected="false" aria-controls="entry-outside" data-tab="outside" tabindex="-1">Outside</button>
+        </div>
+        <button class="close" type="button" aria-label="Close my story"><svg class="icon x" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+      <div class="entry" id="entry-interests" role="tabpanel" aria-labelledby="tab-interests" tabindex="0">
+        <div class="chapter-head">
+          <div>
+            <p class="folio">01 / 04 <span>About me</span></p>
+            <h3>Hi, I’m Nikhil<span>.</span></h3>
+          </div>
+          <img src="assets/patch-interests.webp" alt="" loading="lazy" width="150" height="150">
+        </div>
+        <p class="intro">I build apps for the Mac and iPhone. My favorite part is figuring out where a tool belongs. Sometimes it’s right under the cursor. Sometimes it’s a single key.</p>
+        <div class="notes">
+          <div>
+            <h4>Small interactions</h4>
+            <p>In <button type="button" data-go="2">Zest</button>, I put the file converter inside the drag gesture. In Chatterbox, my fork of VoiceInk, I turned the Control key into a push-to-talk button.</p>
+          </div>
+          <div>
+            <h4>Speech and memory</h4>
+            <p>Who agreed to that deadline? I worked on the speech pipeline for <button type="button" data-go="3">Buddy Notes</button> so you can follow a task back to the person who said it.</p>
+          </div>
+          <div>
+            <h4>Testing a hunch</h4>
+            <p>I wondered how much a camera’s settings could tell me about a photo’s popularity. I tried it with <button type="button" data-go="7">24,996 photographs</button> and found that the model barely beat a simple average.</p>
+          </div>
+        </div>
+        <div class="page-foot">
+          <button class="inline-link" type="button" data-page-link="outside"><svg class="icon bike" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17.5v-2.672a2 2 0 0 0-.586-1.414l-2.006-2.006a.5.5 0 0 1 .053-.754l3.116-2.337a.5.5 0 0 1 .716.123l1.113 1.67a2 2 0 0 0 1.664.89H17" />
+  <circle cx="16" cy="5" r="1" fill="currentColor" />
+  <circle cx="18.5" cy="17.5" r="3.5" />
+  <circle cx="5.5" cy="17.5" r="3.5" /></svg> Away from my Mac</button>
+          <button class="primary" type="button" data-page-link="highlights">Highlights <svg class="icon arrow-right" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="entry" id="entry-highlights" role="tabpanel" aria-labelledby="tab-highlights" tabindex="0" hidden>
+        <div class="chapter-head">
+          <div>
+            <p class="folio">02 / 04 <span>Achievements</span></p>
+            <h3>What changed<span>.</span></h3>
+          </div>
+          <img src="assets/patch-highlights.webp" alt="" loading="lazy" width="150" height="150">
+        </div>
+        <div class="notes achievements">
+          <div>
+            <p class="date">Dec 2026 · Buddy Notes</p>
+            <h4><a href="https://github.com/CodeOfDuty007/lenskarthack/blob/main/BuddyNotesIOS/Speaker-evaluation.md">348 more words with the right speaker <svg class="icon arrow-up-right" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></h4>
+            <p>I worked on transcription and speaker labels. In our team’s test on 36 synthetic recordings, correct assignments rose from 2,770 to 3,118 of 3,526 matched words. The score excludes words that didn’t align.</p>
+            <div class="comparison" aria-label="Speaker assignment accuracy" role="group">
+              <span>Before</span><i style="--amount:78.6%"></i><b>78.6%</b>
+              <span>After</span><i style="--amount:88.4%"></i><b>88.4%</b>
+            </div>
+          </div>
+          <div>
+            <p class="date">Oct 2026 · NotchStation</p>
+            <h4><a href="https://github.com/CodeOfDuty007/NotchStation/pull/12">Keeping screenshots safe <svg class="icon arrow-up-right" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></h4>
+            <p>If a drag started with three screenshots but only two were ready to move, all three could end up in the trash. I fixed that in my fork and added six tests for transfers and cancellations.</p>
+          </div>
+          <div>
+            <p class="date">Oct 2026 · Zest</p>
+            <h4><a href="https://github.com/CodeOfDuty007/Zest/pull/1">Converting several files at once <svg class="icon arrow-up-right" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></h4>
+            <p>I made Zest convert up to four files in parallel. A test checks every conversion the menu offers across 14 sample file types.</p>
+          </div>
+        </div>
+        <div class="page-foot">
+          <button class="inline-link" type="button" data-go="3"><svg class="icon smartphone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></svg> Visit Buddy Notes</button>
+          <button class="primary" type="button" data-page-link="work">More work <svg class="icon arrow-right" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="entry" id="entry-work" role="tabpanel" aria-labelledby="tab-work" tabindex="0" hidden>
+        <div class="chapter-head">
+          <div>
+            <p class="folio">03 / 04 <span>Side projects</span></p>
+            <h3>More work<span>.</span></h3>
+          </div>
+          <img src="assets/patch-work.webp" alt="" loading="lazy" width="150" height="150">
+        </div>
+        <div class="notes projects">
+          <div>
+            <h4><a href="https://github.com/CodeOfDuty007/chatterbox">Chatterbox <svg class="icon arrow-up-right" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a> <span>Swift · macOS</span></h4>
+            <p>I set up walkie-talkie dictation in a fork of <a href="https://github.com/Beingpax/VoiceInk">VoiceInk</a>. Hold Control to speak and release it to finish. VoiceInk provides the speech engines.</p>
+          </div>
+          <div>
+            <h4><a href="https://github.com/CodeOfDuty007/HTML_-to_WEBFLOW-converter">HTML to Webflow <svg class="icon arrow-up-right" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a> <span>TypeScript · React</span></h4>
+            <p>My Webflow Designer extension turns pasted HTML into editable Webflow elements. I worked on keeping nested styles and inherited colors intact.</p>
+          </div>
+          <div>
+            <h4><a href="https://github.com/CodeOfDuty007/osdl_project_Nikhil">HotelOS <svg class="icon arrow-up-right" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a> <span>JavaFX · SQLite</span></h4>
+            <p>I made a desktop app for hotel staff to book rooms, check amenities and issue receipts. It saves active bookings locally.</p>
+          </div>
+          <div>
+            <h4><a href="https://github.com/CodeOfDuty007/guardrail-robustness-testbench">Evaluating AI responses <svg class="icon arrow-up-right" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a> <span>Python · Research</span></h4>
+            <p>I compared two ways of reading a model’s answer. One looks for an exact phrase. The other judges its meaning. The tool shows reviewers where the two disagree.</p>
+          </div>
+        </div>
+        <div class="page-foot">
+          <a class="inline-link" href="https://github.com/CodeOfDuty007?tab=repositories"><svg class="icon github" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> Repositories</a>
+          <button class="primary" type="button" data-page-link="outside">Outside <svg class="icon arrow-right" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="entry" id="entry-outside" role="tabpanel" aria-labelledby="tab-outside" tabindex="0" hidden>
+        <div class="chapter-head">
+          <div>
+            <p class="folio">04 / 04 <span>Extracurriculars</span></p>
+            <h3>Off the clock<span>.</span></h3>
+          </div>
+          <img src="assets/patch-outside.webp" alt="" loading="lazy" width="150" height="150">
+        </div>
+        <div class="notes">
+          <div>
+            <h4>Cycling, running and ultras</h4>
+            <p>I wanted to share two ways of seeing the same mountain. Ride the switchbacks in daylight, then slow down for the night climb on foot. The 50 km course is an imaginary route inspired by my interest in ultramarathons.</p>
+            <div class="excursions">
+              <button type="button" data-gait="ride" data-go="1"><svg class="icon bike" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17.5v-2.672a2 2 0 0 0-.586-1.414l-2.006-2.006a.5.5 0 0 1 .053-.754l3.116-2.337a.5.5 0 0 1 .716.123l1.113 1.67a2 2 0 0 0 1.664.89H17" />
+  <circle cx="16" cy="5" r="1" fill="currentColor" />
+  <circle cx="18.5" cy="17.5" r="3.5" />
+  <circle cx="5.5" cy="17.5" r="3.5" /></svg> Ride at dawn <svg class="icon arrow-right" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+              <button type="button" data-gait="run" data-go="5"><svg class="icon runner" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="4" r="1.75"/><path d="M6 11l3-4 4.2.9L10 14l5 2.2L13 22M10 14l-3.4 4.3L2 17m11.3-8.8 3.3 4H21"/></svg> Run at night <svg class="icon arrow-right" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+            </div>
+          </div>
+          <div>
+            <p class="date">Apr 2026 · Hackathon</p>
+            <h4><a href="https://github.com/CodeOfDuty007/HoneyPot_Hackathon">M.A.N.T.I.S. <svg class="icon arrow-up-right" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></h4>
+            <p>I worked on a dashboard that puts events and alerts on a timeline so a defender can see what happened during a session.</p>
+          </div>
+          <div>
+            <h4><a href="https://github.com/CodeOfDuty007#about-me">Night Shift <svg class="icon arrow-up-right" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a> <span>Creative coding</span></h4>
+            <p>I turned my GitHub profile into a three-puzzle game. A duck called Pip is stranded on a lake. Tune the radio, switch on the lights and help Pip find the dock.</p>
+          </div>
+        </div>
+        <div class="page-foot">
+          <button class="inline-link" type="button" data-page-link="interests"><svg class="icon book-open" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg> My interests</button>
+          <button class="primary" type="button" data-go="8">To the summit <svg class="icon arrow-right" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+        </div>
       </div>
     </div>
   </dialog>

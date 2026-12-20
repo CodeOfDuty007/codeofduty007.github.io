@@ -41,14 +41,24 @@
   }
   // Zenith, middle sky, horizon, sun, reflected light, far ridge, glacial moraine,
   // middle forest, near forest, water and shore. The inks change with the route.
-  const inks=[
+  // Geographic order is independent of the print IDs so shared links and
+  // cached artwork can survive the addition of new stops.
+  const order=[0,6,1,2,7,3,8,4,5];
+  const finalStop=order.length-1;
+  const heights=[549,549,531,525,584,546,544,557,536];
+  const plates=[
     ['0b3c59','438396','ffd28e','fff0b0','ffaf5c','a68674','525566','244155','123243','568390','103545'],
     ['0c4263','3895ac','ffeccc','fff8de','ffe297','9daeb0','476c80','245866','154552','55b2b6','113945'],
     ['272949','ae5366','ffb579','ffdd84','ff7544','a46763','694052','403047','262139','ad6064','291f32'],
     ['050e28','122a4f','686997','d4e5f0','8cb6f0','474d81','2c3965','18284e','0e1e3d','2c4572','09182d'],
     ['1f3059','8b799f','ffb77a','ffd192','ff995c','ad7282','624e70','393555','22293f','9d7f89','142332'],
-    ['104d6b','418aa0','ffdc93','fff1b0','ffc15c','997f77','575563','234359','11394b','478895','123043']
+    ['104d6b','418aa0','ffdc93','fff1b0','ffc15c','997f77','575563','234359','11394b','478895','123043'],
+    ['0d465a','479f9f','ffdf9d','fff8d0','ffcc7d','9fa582','46696a','245954','0e4347','4aa7a0','103b40'],
+    ['1c2048','685085','ff936c','ffda8a','ff765d','965372','5b4065','352c55','201e42','9d5b77','171834'],
+    ['041732','0b475e','619a9a','deffdc','70e5cc','40748b','244d6b','12334a','0b233d','245570','091b2f']
   ].map(row=>row.map(s=>[0,2,4].map(offset=>parseInt(s.slice(offset,offset+2),16))));
+  const inks=order.map(id=>plates[id]);
+  const plate=i=>'range-'+order[i];
   function ink(p,i){
     const a=inks[floor(p)][i],b=inks[ceil(p)][i],u=smooth(0,1,p%1);
     return '#'+a.map((v,j)=>round(mix(v,b[j],u)).toString(16).padStart(2,'0')).join('');
@@ -136,8 +146,8 @@
           if(name==='pines'||name==='clouds'){
             this.banks=null;this.prints.clear();
           }else if(name.startsWith('range-')){
-            this.prints.delete(Number(name.slice(-1)));
-          }else if(name==='aurora')this.prints.delete(3);
+            this.prints.delete(order.indexOf(Number(name.slice(6))));
+          }else if(name==='aurora'){this.prints.delete(5);this.prints.delete(6);}
           this.changed=true;
           this.repaint();
         };
@@ -150,11 +160,12 @@
     }
     prepare(p){
       const i=round(p);
-      this.request(['range-'+i]);
-      if(i===3)this.request(['aurora']);
+      this.request([plate(i)]);
+      if(i===5||i===6)this.request(['aurora']);
     }
     preload(){
-      this.request(['range-1','range-2','range-3','aurora','range-4','range-5']);
+      if(navigator.connection?.saveData)return;
+      this.request(order.slice(1).map(n=>'range-'+n).concat('aurora'));
     }
     resize(){
       const r=this.bg.getBoundingClientRect(),a=r.width/max(1,r.height);
@@ -181,10 +192,10 @@
     geometry(p){
       const sl=this.slim,q=1-.29*sl;
       return {
-        sx:this.w*(sample([.514,.559,.494,.518,.507,.533],p)-.226*sl-.103*sl*smooth(1,0,abs(p-3))),
-        sy:mix(sample([310,239,310,235,319,288],p),sample([508,498,510,477,513,512],p),sl),
-        radius:sample([63,47,68,44,64,71],p)*q,
-        horizon:609+sl*79,night:smooth(1,0,abs(p-3))
+        sx:this.w*(sample([.514,.529,.559,.494,.52,.518,.507,.507,.533],p)-.226*sl-.103*sl*sample([0,0,0,0,0,1,.84,0,0],p)),
+        sy:mix(sample([310,271,239,310,356,235,290,319,288],p),sample([508,499,498,510,527,477,481,513,512],p),sl),
+        radius:sample([63,51,47,68,55,44,36,64,71],p)*q,
+        horizon:609+sl*79,night:sample([0,0,0,0,0,1,.84,0,0],p)
       };
     }
     printStop(p){
@@ -200,7 +211,11 @@
       c.fillRect(-pad,0,w+pad*2,1000);
       if(night>.002) {
         c.save();c.globalAlpha=night;
-        if(d.aurora)c.drawImage(d.aurora,-pad,0,w+pad*2,555+sl*120);
+        if(d.aurora){
+          if(p===6){c.save();c.translate(w,35);c.scale(-1,1);c.globalCompositeOperation='screen';}
+          c.drawImage(d.aurora,-pad,0,w+pad*2,555+sl*120);
+          if(p===6)c.restore();
+        }
         for(let i=0;i<350;i++)dot(c,random(i+84301)*w,random(i+71430)*490,random(41241+i)*1.17+.2,'#e3fbffad');
         c.restore();
       }
@@ -226,8 +241,8 @@
       }
       const lake=this.makeLayer(horizon-466*q,horizon+300*q,pad);
       c=lake.c;
-      const img=d['range-'+p];
-      const width=max(w*1.055,(1-sl)*1420+sl*803),height=[549,549,531,525,584,546][p]-sl*123;
+      const img=d[plate(p)];
+      const width=max(w*1.055,(1-sl)*1420+sl*803),height=heights[order[p]]-sl*123;
       const reflection=img?[[img,w*(.765+.024*sl)-width*.5,width,height,1]]:[];
       // Morning atmospheric glow at the mouth of the pass.
       glow(c,sx,horizon-97*q,366*q,color[4],.64-night*.45);
@@ -307,7 +322,7 @@
         }
       }
       // A narrow island with a fire lookout, just below the last switchback.
-      for(const marker of [2,3]){
+      for(const marker of [3,5]){
         const pos=w*(.864+(marker-p)*.89);
         if(pos<-.28*w||pos>w*1.22)continue;
         const y=horizon+93*q;
@@ -368,7 +383,7 @@
     }
 
     warm(p){
-      if(!this.images.pines||!this.images.clouds||!this.images['range-'+p]||this.prints.has(p))return;
+      if(!this.images.pines||!this.images.clouds||!this.images[plate(p)]||this.prints.has(p))return;
       this.printStop(p);
     }
     landscape(p) {
@@ -402,10 +417,10 @@
       const spacing=max(w*.77,820*q);
       const peakx=w*(.765+.024*sl);
       for(let i=floor(p);i<=ceil(p);i++){
-        if(i<0||i>5)continue;
-        const img=d['range-'+i],delta=i-p;
+        if(i<0||i>finalStop)continue;
+        const img=d[plate(i)],delta=i-p;
         if(!img||abs(delta)>.996)continue;
-        const width=max(w*1.055,(1-sl)*1420+sl*803),height=[549,549,531,525,584,546][i]-sl*123;
+        const width=max(w*1.055,(1-sl)*1420+sl*803),height=heights[order[i]]-sl*123;
         const cx=peakx+spacing*delta+u*15;
         c.save();c.globalAlpha=1-smooth(.41,.997,abs(delta));
         c.drawImage(img,cx-width*.5,horizon-height+v*7,width,height+8);
@@ -418,17 +433,111 @@
       if(i!==j)paint(b.lake,u*24+(j-p)*w*.119,1-(1-t)*(1-t),v*3);
       paint(this.banks,56*u+q*22*sin(p*TAU*1.4),1,v*8);
     }
+    // Three landmarks distinguish the personal chapters. Each follows the
+    // same parallax camera and animation clock as the rider.
+    waymarks(c,p,t) {
+      const stop=round(p),sl=this.slim,q=1-.41*sl,w=this.w;
+      if(![1,4,6].includes(stop))return;
+      const fade=smooth(.48,.09,abs(p-stop));
+      if(fade<.01)return;
+      c.save();
+      c.globalAlpha=fade;
+      c.translate((stop-p)*w*.44+this.px*18*q,this.py*8*q);
+      if(stop===1) {
+        const balloon=(cx,cy,r,light,dark)=>{
+          c.save();c.translate(cx,cy);c.scale(r,r);c.rotate(.036*sin(t*.44+cx*.001));
+          for(const j of [-1,1]){
+            line(c,j*6,31,j*4.5,42,'#253341',1.3);
+            line(c,j*9,29,j*3,42,'#253341',.96);
+          }
+          c.fillStyle='#1e3441';c.fillRect(-5.5,41,11,7);
+          c.fillStyle='#ae673c';c.fillRect(-5.2,42,8,4);
+          line(c,-5.8,41,5.8,41,'#f1b563',1.4);
+          const gore=(r,paint)=>{
+            c.beginPath();c.moveTo(0,-29);
+            c.bezierCurveTo(-r*.91,-29,-r*1.16,-10,-r*.87,2);
+            c.bezierCurveTo(-r*.74,14,-r*.34,21,-r*.24,31);
+            c.lineTo(r*.24,31);
+            c.bezierCurveTo(r*.34,21,r*.74,14,r*.87,2);
+            c.bezierCurveTo(r*1.16,-10,r*.91,-29,0,-29);
+            c.fillStyle=paint;c.fill();
+          };
+          gore(30,dark);gore(26,'#ffcf77');gore(21,light);gore(13,'#ffe9a9');gore(6.7,light);
+          gore(30,gradient(c,-25,0,26,5,[[0,'#fff7cc44'],[.3,'#ffeeaf00'],[.71,'#5b233b31'],[1,'#291934c9']]));
+          line(c,-7,31,7,31,'#542737',3);line(c,-5,33,5,33,'#ff9d38',1.9);
+          c.restore();
+        };
+        balloon(w*(.663-.074*sl)+q*14*sin(t*.24),mix(229,546,sl)+7*q*sin(.67*t),.49*q,'#11677a','#193342');
+        balloon(w*(.594-.154*sl)+q*23*sin(t*.18),mix(172,511,sl)+13*q*sin(.48*t+.5),1.15*q,'#ef5533','#c43314');
+      }
+      if(stop===4){
+        const valley=w*(.47-.45*sl),length=w-valley,base=mix(464,576,sl);
+        const sag=u=>base-q*(225*u+96*u*u);
+        const cabin=(u,dy,scale)=>{
+          c.save();c.translate(valley+u*length,sag(u)+dy);c.scale(scale,scale);
+          line(c,-6,-1,7,-5,'#0c1d33',3.5);
+          line(c,0,-2,-2,11,'#142338',3);
+          line(c,-2,10,4,13,'#142338',3);
+          c.fillStyle='#131d37';
+          c.beginPath();c.moveTo(-22,15);c.lineTo(-16,10);c.lineTo(16,10);c.lineTo(22,15);
+          c.lineTo(20,42);c.lineTo(12,46);c.lineTo(-12,46);c.lineTo(-20,42);c.closePath();c.fill();
+          c.fillStyle='#cb4128';c.fillRect(-19,32,38,9);
+          c.fillStyle='#ff7840';c.fillRect(-19,33,24,7);
+          line(c,-19,15,19,15,'#ff8c54',2);
+          for(let k=-1;k<=1;k++){
+            c.fillStyle=k>0?'#f09a67':'#ffda91';c.fillRect(-5+12*k,18,10,12);
+          }
+          glow(c,-10,23,27,'#ff8f39',.29);
+          c.restore();
+        };
+        // The cable emerges from the shadow of the trees on the west side.
+        c.lineWidth=1.9*q;
+        c.strokeStyle=gradient(c,valley,0,w,0,[[0,'#0b183200'],[.17,'#0b18329a'],[1,'#0b1832ed']]);
+        for(let n=0;n<2;n++){
+          c.beginPath();
+          for(let j=0;j<=104;j++)c.lineTo(valley+j*length/100,sag(j/100)+n*7*q);
+          c.stroke();
+        }
+        for(let n=0;n<2;n++){
+          const u=mod(n?.83-t*.023:.314+t*.023,1.15);
+          c.globalAlpha=fade*smooth(.042,.145,u);
+          cabin(u,n*7*q,(n?.72:.92)*q);
+        }
+      }
+      if(stop===6) {
+        // The nine stars trace the elevation profile, from trailhead to summit.
+        const x0=w*(.51-.205*sl),sw=w*(.349+.177*sl),y0=mix(225,483,sl),sh=mix(106,61,sl);
+        const stars=[[0,60],[.08,43],[.16,32],[.34,27],[.44,24],[.56,39],[.7,14],[.84,34],[1,9]];
+        for(let n=0;n<stars.length;n++) {
+          const [u,v]=stars[n],x=x0+sw*u,y=y0+sh*(v/65-.56);
+          const luminance=.79+.21*cos(t*2.2-n*1.6);
+          if(n){
+            const [a,b]=stars[n-1];
+            line(c,x0+sw*a,y0+sh*(b/65-.56),x,y,'#b6fdf998',1.38*q);
+          }
+          glow(c,x,y,20*q,'#82fcfa',luminance*.93);
+          dot(c,x,y,(2.4+1.17*luminance)*q,'#effff4');
+          if(n===8||n===3||n===0||n===6){
+            const r=(5+8*luminance)*q;
+            line(c,x,y-r,x,y+r,'#fbfff9d7',1.22*q);
+            line(c,x-r*.66,y,x+r*.66,y,'#fbfff9d7',1.22*q);
+          }
+        }
+      }
+      c.restore();
+    }
+
     summit(c,p,t){
-      if(p<=4.73)return;
+      if(p<=finalStop-.27)return;
       // The last peak in the printed range is 57.2% across, 14.4% down.
       const w=this.w,sl=this.slim,q=1-.29*sl;
       const height=546-sl*123, width=max(w*1.055,(1-sl)*1420+sl*803);
-      const x=w*(.765+.024*sl)+max(w*.77,820*q)*(5-p)+this.px*q*15+width*.072;
+      const x=w*(.765+.024*sl)+max(w*.77,820*q)*(finalStop-p)+this.px*q*15+width*.072;
       const y=this.horizon-height+(height+8)*.144+this.py*q*7+3;
       const wave=sin(t*3.2),tip=sin(t*3.2-.9);
       const scale=clamp((y-101)/43,.48,.94)*q;
       c.save();c.translate(x,y);c.scale(scale,scale);
-      c.globalAlpha=smooth(4.74,4.994,p);
+      c.globalAlpha=smooth(finalStop-.26,finalStop-.006,p);
       line(c,0,0,0,-44,'#122d36',2.25);
       dot(c,0,-44,1.75,'#fff6d3');
       c.beginPath();c.moveTo(1,-42);
@@ -566,6 +675,7 @@
       }
       this.f.clearRect(-1,-1,this.w+2,1002);
       this.atmosphere(this.f,p,this.time);
+      this.waymarks(this.f,p,this.time);
       this.summit(this.f,p,this.time);
       this.foreground(p,this.time,boost);
     }

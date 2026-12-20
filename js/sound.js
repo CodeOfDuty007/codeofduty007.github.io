@@ -39,10 +39,10 @@
   }
   function cue(i){
     if(!enabled||document.hidden||ctx.state!=='running')return;
-    const t=ctx.currentTime+.014,note=[392,440,493.88,587.33,659.25,783.99][i];
+    const t=ctx.currentTime+.014,note=[329.63,369.99,392,440,493.88,587.33,659.25,739.99,783.99][i];
     ping(t,note,note,.082,.89);
     ping(t+.1,note*1.5,note*1.5,.042,.87);
-    if(i===5)ping(t+.23,note*2,note*2,.032,1.07);
+    if(i===8)ping(t+.23,note*2,note*2,.032,1.07);
   }
   function step(t,intensity){
     // A short filtered crunch and muted low foot strike.
@@ -92,7 +92,7 @@
     if(paused)return;
     if(sampleTime<0||t-sampleTime>.08){
       sampleTime=t;
-      const night=Math.max(0,1-Math.abs(p-3));
+      const night=Math.max(0,Math.min(1,p-4,7-p));
       breeze.freq.setTargetAtTime(290+Math.sin(.62*t)*82+energy*345,t,.23);
       breeze.amp.setTargetAtTime(.17+.08*Math.sin(.33*t)+energy*.095,t,.32);
       trail.amp.setTargetAtTime(run?.009:.025+.033*energy,t,.08);

@@ -6,15 +6,44 @@
   if (!window.TrailScenery || !window.TrailAthlete || typeof HTMLDialogElement==='undefined' ||
       !HTMLDialogElement.prototype.showModal || !$('#valley').getContext('2d',{alpha:false})) return;
   const sections=all('.stage');
-  const names=['Trailhead','Zest','Buddy Notes','NotchStation','Photo study','About me'];
-  const slugs=['trailhead','zest','buddy-notes','notchstation','research','summit'];
-  const panels=['','zest','buddy-notes','notchstation','analysis','about'];
-  const km=[0,8,17,28,42,50],last=km.length-1;
+  const pins=all('.pin');
+  const names=pins.map(el=>el.dataset.name),slugs=pins.map(el=>el.dataset.slug);
+  const panels=pins.map(el=>el.dataset.panel),km=pins.map(el=>Number(el.dataset.km));
+  const last=km.length-1;
+  if(sections.length!==pins.length)return;
   const prefersReduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const pins=all('.pin'), profile=$('.profile'), screen=$('.course');
+  const profile=$('.profile'), screen=$('.course');
   const avatar=$('.character'), status=$('#announce');
   const motion=$('.motion'),sound=$('.sound');
-  const rideButtons=all('[data-mode]');
+  const rideButtons=all('[data-mode]'),swap=$('.change-gait');
+  const journal=$('#panel-journal'),tabs=all('#panel-journal [data-tab]');
+  const tabKeys=tabs.map(el=>el.dataset.tab);
+  let currentPage='interests';
+  function setPage(page,focus=false,write=true){
+    currentPage=tabKeys.includes(page)?page:tabKeys[0];
+    for(const tab of tabs){
+      const active=tab.dataset.tab===currentPage;
+      tab.setAttribute('aria-selected',String(active));
+      tab.tabIndex=active?0:-1;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden=!active;
+      if(focus&&active)tab.focus({preventScroll:true});
+    }
+    journal.scrollTop=0;
+    if(write&&panel===journal)tellLocation(current,'journal',true);
+    if(panel===journal)document.title=tabs[tabKeys.indexOf(currentPage)].textContent+' · Nikhil Khurana';
+  }
+  for(const tab of tabs){
+    tab.addEventListener('click',()=>setPage(tab.dataset.tab,true));
+    tab.addEventListener('keydown',e=>{
+      const i=tabKeys.indexOf(tab.dataset.tab),n=tabs.length;
+      const keys={ArrowLeft:(i+n-1)%n,ArrowRight:(i+1)%n,Home:0,End:n-1};
+      if(!Object.hasOwn(keys,e.key)||e.ctrlKey||e.metaKey||e.altKey)return;
+      e.preventDefault();setPage(tabKeys[keys[e.key]],true);
+    });
+  }
+  for(const link of all('[data-page-link]')){
+    link.addEventListener('click',()=>setPage(link.dataset.pageLink,true));
+  }
   const previous=$('.previous'), next=$('.next');
   const scene=new TrailScenery($('#valley'),$('#trail'),redraw,assetError);
   const audio=window.TrailSound;
@@ -59,6 +88,8 @@
       button.setAttribute('aria-pressed',String((button.dataset.mode==='run')===run));
     setLabel(avatar,run?'Switch to cycling':'Switch to running');
     $('.start-button span').textContent=run?'Start the run':'Start the ride';
+    swap.querySelector('span').textContent=run?'Ride instead':'Run instead';
+    swap.classList.toggle('on-foot',run);
     if(manual){
       status.textContent=run?'Now running.':'Now cycling.';
       if(audio)audio.cue(run?3:1);
@@ -96,7 +127,7 @@
       ],{duration:420,easing:'cubic-bezier(.19,.75,.29,1)'});
     }
     if(focusOnOld)stage.querySelector('h1,h2').focus({preventScroll:true});
-    if(autoMode)setMode(i>=3);
+    if(autoMode)setMode(km[i]>=28);
     pins.forEach((pin,n)=>{
       if(i===n)pin.setAttribute('aria-current','step');
       else pin.removeAttribute('aria-current');
@@ -114,9 +145,12 @@
     document.title=(i?names[i]+' · ':'')+'Nikhil Khurana — iOS & macOS Developer';
   }
   function tellLocation(i,detail='',replace=false){
-    const hash='#'+(detail==='map'?'map':slugs[i]+(detail?'/details':''));
+    const path=detail==='map'?'map':
+      detail==='journal'&&slugs[i]!==currentPage?'journal/'+currentPage:
+      slugs[i]+(detail?'/details':'');
+    const hash='#'+path;
     if(hash!==location.hash){
-      try{history[replace?'replaceState':'pushState']({i,detail,local:true},'',hash);}
+      try{history[replace?'replaceState':'pushState']({i,detail,local:!replace||!!history.state?.local},'',hash);}
       catch{ /* The navigation remains available when opened without a history API. */ }
     }
   }
@@ -153,7 +187,7 @@
     const display=value.toFixed(1);
     if(meterValue!==display){
       meterValue=display;$('#km').textContent=display;
-      $('#bar').setAttribute('width',String(value*20));
+      $('#bar').setAttribute('width',String(profileX(p)*1000));
     }
     const [left,top,bottom,half]=scene.actorBounds;
     const box=[left-half,top,2*half,bottom-top].map(n=>(100*n).toFixed(2)+'%');
@@ -189,11 +223,29 @@
     if(audio)audio.update(scene.run,energy,progress,paused||!!panel,scene.phase);
     if(!paused&&!panel&&!document.hidden&&document.documentElement.classList.contains('ready'))redraw();
   }
-  function choosePoint(frac){
-    const d=50*clamp(frac);
-    const i=km.findIndex(x=>x>=d);
-    return i<=0?0:i-1+(d-km[i-1])/(km[i]-km[i-1]);
+  // At narrow widths, ease the profile toward evenly spaced stops so the
+  // nearest two dots remain separate touch targets. Remap both the drawing
+  // and pointer coordinates, keeping distance readouts in real course units.
+  const graph=$('.elevation').getAttribute('d');
+  const distances=km.map(d=>d/km[last]);
+  let positions=distances;
+  function indexAt(values,frac){
+    const n=clamp(frac),i=values.findIndex(x=>x>=n);
+    return i<=0?0:i-1+(n-values[i-1])/(values[i]-values[i-1]);
   }
+  function profileX(p){return mix(positions[Math.floor(p)],positions[Math.ceil(p)],p%1);}
+  function layoutProfile(){
+    const width=profile.getBoundingClientRect().width;
+    const blend=clamp((24.5/Math.max(1,width)-.08)/(1/last-.08));
+    positions=distances.map((frac,i)=>mix(frac,i/last,blend));
+    pins.forEach((pin,i)=>pin.style.setProperty('--x',(positions[i]*100)+'%'));
+    const line=blend===0?graph:graph.replace(/([\d.]+),/g,(_,x)=>
+      (profileX(indexAt(distances,Number(x)*.001))*1000).toFixed(2)+',');
+    for(const node of all('.profile .elevation'))node.setAttribute('d',line);
+    $('.elevation-fill').setAttribute('d',line+' V80H0Z');
+    meterValue='';redraw();
+  }
+  function choosePoint(frac){return indexAt(positions,frac);}
   function resetPreview(){pins.forEach(b=>b.classList.remove('preview'));}
   function previewPoint(x){
     const rect=profile.getBoundingClientRect();
@@ -295,11 +347,14 @@
   for(const link of all('[data-go]')){
     link.addEventListener('click',e=>{
       if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-      e.preventDefault();travelTo(+link.dataset.go);
+      e.preventDefault();
+      if(link.dataset.gait)setMode(link.dataset.gait==='run',true);
+      travelTo(+link.dataset.go);
     });
   }
   for(const button of rideButtons)button.addEventListener('click',()=>setMode(button.dataset.mode==='run',true));
   avatar.addEventListener('click',()=>setMode(!run,true));
+  swap.addEventListener('click',()=>setMode(!run,true));
   previous.addEventListener('click',()=>travelTo(current-1));
   next.addEventListener('click',()=>travelTo(current===last?0:current+1));
   motion.addEventListener('click',()=>setMotion(!paused));
@@ -321,7 +376,7 @@
     status.textContent=enabled?'Trail sounds on.':'Trail sounds off.';
     redraw();
   });
-  function showPanel(id,from,write=true) {
+  function showPanel(id,from,write=true,page=null) {
     const dialog=document.getElementById('panel-'+id);
     if(!dialog||dialog===panel)return;
     if(panel)closePanel(false);
@@ -331,20 +386,23 @@
       move=null;progress=current;applyStop(current,true);
       screen.classList.remove('traveling');arrived=true;
     }
-    opener=from||$('[data-open="'+id+'"]');
+    opener=from||sections[current].querySelector('[data-open="'+id+'"]')||$('[data-open="'+id+'"]');
     panel=dialog;
+    if(dialog===journal)setPage(page||from?.dataset.page||slugs[current],false,false);
     if(write)tellLocation(current,id);
     if(id==='map'){
       const label=$('#map-current');
       if(label)label.textContent=km[current]+' km · '+names[current];
     }
     dialog.showModal();
+    if(dialog===journal)tabs[tabKeys.indexOf(currentPage)].focus({preventScroll:true});
     dialog.scrollTop=0;
     redraw();
   }
   function closePanel(update=true) {
     if(!panel)return;
     const was=panel;
+    if(was===journal)document.title=(current?names[current]+' · ':'')+'Nikhil Khurana — iOS & macOS Developer';
     panel=null;
     if(was.open)was.close();
     if(update){
@@ -367,16 +425,19 @@
   function syncLocation(){
     const [key,extra]=location.hash.slice(1).split('/');
     closePanel(false);
-    const idx=key==='map'?(history.state?.i||0):key==='about'?last:key==='work'?1:Math.max(0,slugs.indexOf(key));
+    const idx=key==='map'||key==='journal'?(history.state?.i??Math.max(0,slugs.indexOf(extra))):
+      key==='about'?1:key==='work'?slugs.indexOf('zest'):Math.max(0,slugs.indexOf(key));
     travelTo(idx,false,true);
     if(key==='map')showPanel('map',null,false);
+    else if(key==='journal')showPanel('journal',null,false,extra);
     else if((extra==='details'||key==='about')&&panels[idx])showPanel(panels[idx],null,false);
   }
   window.addEventListener('popstate',syncLocation);
   window.addEventListener('hashchange',()=>{
     if(slugs.includes(location.hash.slice(1))&&current!==slugs.indexOf(location.hash.slice(1)))syncLocation();
   });
-  window.addEventListener('resize',()=>{scene.resize();redraw();});
+  window.addEventListener('resize',()=>{scene.resize();layoutProfile();});
+  if('ResizeObserver' in window)new ResizeObserver(layoutProfile).observe(profile);
   document.addEventListener('visibilitychange',()=>{
     then=0;
     if(audio)audio.suspend(document.hidden);
@@ -384,7 +445,7 @@
   });
   prefersReduced.addEventListener?.('change',e=>setMotion(e.matches));
   document.documentElement.classList.add('ready');
-  scene.resize();
+  scene.resize();layoutProfile();
   setMotion(paused);setMode(false);syncLocation();
   // Get the first frame up before fetching the rest of the route.
   window.addEventListener('load',()=>{
