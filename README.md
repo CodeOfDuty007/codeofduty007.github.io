@@ -2,7 +2,12 @@
 
 [Ride or run the route](https://codeofduty007.github.io/) · [One-page résumé](Nikhil-Khurana-Resume.pdf) · [LinkedIn](https://www.linkedin.com/in/nikhil-khurana-96496531b/) · [GitHub](https://github.com/CodeOfDuty007)
 
-[![Nikhil Khurana, iOS and macOS developer. A cyclist climbs a trail above an alpine lake.](assets/social.jpg)](https://codeofduty007.github.io/)
+<a href="https://codeofduty007.github.io/">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/social.jpg">
+    <img src="assets/route-preview.webp" alt="Tour the interactive résumé. Ride past an alpine lake, try the Swift app demos and run the night climb to the summit." width="100%">
+  </picture>
+</a>
 
 I build native Swift apps. I designed this portfolio as a virtual 50 km mountain course inspired by cycling and ultrarunning. The distances mark chapters of the résumé.
 
@@ -32,7 +37,7 @@ Serve this directory over HTTP with `python3 -m http.server 8080 --bind 127.0.0.
 - `js/athlete.js` draws the articulated cyclist and runner. Motion and sound respond to the pace of travel.
 - `js/demos.js` runs the three interactive project samples. `js/sound.js` generates the soundscape only when enabled.
 
-The animation can be paused at any time. System reduced-motion preferences start the route paused. Every checkpoint and demonstration remains available. The PDF opens independently of the interactive route.
+The site animation can be paused at any time. System reduced-motion preferences start the route paused. Every checkpoint and demonstration remains available. The PDF opens independently of the interactive route.
 
 ## Credits
 

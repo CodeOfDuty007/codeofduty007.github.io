@@ -226,7 +226,7 @@ a.download .icon{width:17px;height:17px;stroke-width:2.1}
     transform:none;left:max(var(--pad),env(safe-area-inset-left));
   }
   .shade{background:linear-gradient(180deg,#05192780,transparent 56%),linear-gradient(132deg,#0519298f 12%,#0519294a 38%,transparent 59%)}
-  .away .shade{background:linear-gradient(180deg,#04192bbb 8%,#06182796 34%,transparent 57%),linear-gradient(137deg,#041b307a 15%,transparent 54%)}
+  .away .shade{background:linear-gradient(180deg,#04192bbb 8%,#061827aa 34%,#06182765 43%,transparent 56%),linear-gradient(137deg,#041b307a 15%,transparent 54%)}
   .stage{max-width:min(80vw,650px)}
   .stage h1{font-size:min(13.5vw,10.2dvh)}
   .stage h2,.stage[data-stop="1"] h2{font-size:min(10.5vw,9.7dvh,114px)}
@@ -661,4 +661,32 @@ dialog::backdrop{background:#061925a1;backdrop-filter:blur(5px)}
 @media (max-width:720px) and (max-aspect-ratio:1/1) {
   .actions .social{filter:drop-shadow(0 1px 4px #1b192899)}
   .hint{font-weight:530}
+}
+
+/* A narrow shadow keeps small labels readable against snow and sunlit clouds. */
+@media (max-aspect-ratio:1/1){
+  .stage .role{ text-shadow:0 1px 3px #061623d6,0 0 11px #061623b8 }
+  .role .swift,.source .icon{filter:drop-shadow(0 1px 2px #061623d9) drop-shadow(0 0 5px #061623a1)}
+  .stage .source,.stage .hint{
+    color:#fffbec;
+    text-shadow:0 1px 2px #031622f0,0 0 6px #051927d9,0 0 12px #0316229a
+  }
+  .stage .primary{position:relative;z-index:1}
+  .stage .hint{font-weight:575}
+  .hint .mouse{filter:drop-shadow(0 1px 2px #051725)}
+  .stage .hint,.stage .source{position:relative;isolation:isolate}
+  .stage .hint:before,.stage .source:before{
+    content:"";position:absolute;z-index:-1;inset:-2.4em -3.7em;
+    background:radial-gradient(ellipse,#06182766 0%,#06182744 33%,transparent 72%);
+    pointer-events:none
+  }
+  .stage .source:before{inset:-1.25em -2.55em;opacity:.64}
+}
+@media (max-height:555px) and (min-aspect-ratio:10001/10000){
+  .stage .summary,.stage .source{ text-shadow:0 1px 2px #051927fa,0 0 5px #051927d9 }
+  .away .shade{
+    background:linear-gradient(90deg,#061929e6 0%,#081e31b9 29%,#0c243578 43%,transparent 55%),
+               linear-gradient(180deg,#051c30b8 0%,#051c306e 13%,transparent 22%)
+  }
+  .map-link .icon{filter:drop-shadow(0 1px 2px #061623) drop-shadow(0 0 5px #061623dd)}
 }
